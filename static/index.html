@@ -46,7 +46,7 @@ async function send(message,file,synthetic){
     if(!isJson)throw Error('The chat service is temporarily unavailable. Please try again.');
     const d=await r.json();if(!r.ok)throw Error(d.error || 'Request failed.');
     if(d.claim){claim=d.claim.id;sessionStorage.setItem('claim-id',claim);}
-    const details=[d.claim && d.claim.status.replaceAll('_',' '),...(d.steps || [])].filter(Boolean).join(' · ');
+    const details=d.claim ? d.claim.status.replaceAll('_',' ') : '';
     bubble(d.reply,details);
   }catch(e){bubble(e.message);}
   finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);}

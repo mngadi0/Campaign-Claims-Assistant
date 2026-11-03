@@ -194,7 +194,11 @@ def chat():
     if re.fullmatch(r"(hi|hy|hello|hey|sawubona|sanibonani)[! .]*", message.strip(), flags=re.I):
         reply = ("Sawubona! Buza ngemithetho noma uzame i-receipt yesibonelo."
                  if language == "isiZulu" else
-                 "Hi! Ask how to enter, try a sample receipt, or check your claim status.")
+                 "Hey! What can I help you with today?")
+        return jsonify(reply=reply)
+    if re.fullmatch(r"(how are you( doing)?|how.s it going|unjani|ninjani)[?!. ]*", message.strip(), flags=re.I):
+        reply = ("Ngiyaphila, ngiyabonga! Ngingakusiza ngani?"
+                 if language == "isiZulu" else "I’m good, thanks for asking! What can I help you with?")
         return jsonify(reply=reply)
     with connect() as db:
         row = lookup(db, claim, session) if claim else None
@@ -210,7 +214,7 @@ def chat():
         if action not in {"rules", "status", "next_step"}:
             raise ValueError("Unknown action")
         answer = model(
-            f"Answer in {language} using only supplied evidence. Return JSON with reply. Never promise rewards or change a decision. If status is missing, say no claim was found in this session.",
+            f"Answer in {language} using only supplied evidence. Return JSON with reply. Use short, friendly messages. Avoid talking about supplied evidence, routes, tools or sessions. Never promise rewards or change a decision. Only mention a missing claim if the user explicitly asks about their claim status. For unclear questions, ask one helpful follow-up.",
             json.dumps({"question": message, "evidence": evidence}, ensure_ascii=False))
         reply = answer["reply"]
         if not isinstance(reply, str) or not reply.strip():
