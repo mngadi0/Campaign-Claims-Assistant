@@ -10,11 +10,11 @@ DeepSeek V4.1 Flash 1017 reads the receipt and proposes structured facts. Python
 
 ## Run locally
 
-Install requirements with Python 3.12, set FIREWORKS_API_KEY and REVIEWER_TOKEN, and run python -m flask --app app run. SQLite is used unless DATABASE_URL is set. Set DEMO_ACCESS_TOKEN to control access to inference.
+Install requirements with Python 3.12, set FIREWORKS_API_KEY and REVIEWER_TOKEN, and run python -m flask --app app run. SQLite is used unless DATABASE_URL is set.
 
 ## Railway and PostgreSQL
 
-Deploy this directory using its Dockerfile. Add PostgreSQL and set DATABASE_URL on the app to the database service's private connection URL. Set FIREWORKS_API_KEY, REVIEWER_TOKEN and DEMO_ACCESS_TOKEN as Railway service variables. Use high-entropy tokens. The /health endpoint checks database access. Keep keys outside GitHub.
+Deploy this directory using its Dockerfile. Add PostgreSQL and set DATABASE_URL on the app to the database service's private connection URL. Set FIREWORKS_API_KEY and REVIEWER_TOKEN as Railway service variables. Use a high-entropy reviewer token. Visitor chat is public. The /health endpoint checks database access. Keep keys outside GitHub.
 
 DBeaver is a database client. To inspect Railway PostgreSQL with DBeaver, use an authorised database connection from your computer, typically the Railway database's TCP proxy endpoint if enabled and approved. Keep the app on the private connection. The claims table holds policy version and status. The events table records transitions.
 

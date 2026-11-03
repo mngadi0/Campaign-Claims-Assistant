@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 from flask import Flask, abort, jsonify, request, send_from_directory
+from werkzeug.exceptions import HTTPException
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
@@ -94,14 +95,6 @@ def owner():
     return hashlib.sha256(value.encode()).hexdigest()
 
 
-def require_demo():
-    password = os.getenv("DEMO_ACCESS_TOKEN")
-    if os.getenv("RAILWAY_ENVIRONMENT_ID") and not password:
-        abort(503)
-    if password and not hmac.compare_digest(password, request.headers.get("X-Demo-Key", "")):
-        abort(401)
-
-
 def reviewer():
     password = os.getenv("REVIEWER_TOKEN")
     if not password or not hmac.compare_digest(password, request.headers.get("X-Reviewer-Key", "")):
@@ -114,6 +107,20 @@ def lookup(db, claim, session):
 
 def present(row):
     return dict(zip(("id", "status", "reason", "policy"), row))
+
+
+@app.errorhandler(HTTPException)
+def api_error(error):
+    if request.path.startswith("/api/"):
+        return jsonify(error=error.description), error.code
+    return error
+
+
+@app.errorhandler(500)
+def internal_error(error):
+    if request.path.startswith("/api/"):
+        return jsonify(error="A server error interrupted your request. Please try again."), 500
+    return error
 
 
 @app.get("/")
@@ -130,7 +137,6 @@ def health():
 
 @app.post("/api/chat")
 def chat():
-    require_demo()
     session = owner()
     message = request.form.get("message", "")[:1500]
     language = "isiZulu" if request.form.get("language") == "zu" else "English"
@@ -185,6 +191,11 @@ def chat():
                        steps=["Read receipt with DeepSeek" if facts else "Route unreadable evidence to review", "Apply published rules", "Save claim and audit event"])
     if not message.strip():
         return jsonify(error="Enter a question or attach a receipt."), 400
+    if re.fullmatch(r"(hi|hy|hello|hey|sawubona|sanibonani)[! .]*", message.strip(), flags=re.I):
+        reply = ("Sawubona! Buza ngemithetho noma uzame i-receipt yesibonelo."
+                 if language == "isiZulu" else
+                 "Hi! Ask how to enter, try a sample receipt, or check your claim status.")
+        return jsonify(reply=reply)
     with connect() as db:
         row = lookup(db, claim, session) if claim else None
     context = present(row) if row else None

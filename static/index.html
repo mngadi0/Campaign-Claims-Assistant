@@ -2,14 +2,17 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Campaign Claims Assistant</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f0;color:#152e26;font:16px system-ui}main{max-width:1000px;margin:auto;padding:42px 22px}header{margin-bottom:24px}h1{font-size:clamp(30px,6vw,58px);letter-spacing:-.05em;margin:4px 0}small,label{color:#45665a}section{background:white;border:1px solid #dbe6df;border-radius:18px;padding:22px;margin:16px 0}button,input,select,textarea{font:inherit}input,textarea,select{padding:9px;border:1px solid #aac1b5;border-radius:8px;max-width:100%}button{cursor:pointer;background:#174d39;color:white;border:0;border-radius:8px;padding:10px 15px}button:disabled{opacity:.5}textarea{width:100%;resize:vertical}#log{min-height:140px;display:grid;gap:10px;margin:10px 0 20px}.bubble{background:#edf5ee;padding:12px;border-radius:10px;white-space:pre-wrap}.me{background:#dcece6;margin-left:12%}.meta{font-size:13px;color:#45665a;margin-top:6px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.review{border-top:1px solid #dbe6df;padding:16px 0}.review img{display:block;max-height:240px;max-width:100%;margin:10px 0}a{color:#174d39}
+*{box-sizing:border-box}body{margin:0;background:#e3ece8;color:#17362f;font:15px system-ui}main{max-width:860px;margin:auto;min-height:100dvh;background:#f4f8f5;box-shadow:0 0 50px #242e2a16;display:flex;flex-direction:column}header{background:#143f3a;color:#fff;padding:15px 20px;display:flex;gap:12px;align-items:center}.avatar{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:14px;background:#d8f4bc;color:#143f3a;font-size:22px}h1{font-size:18px;margin:0}header small{color:#c9dfd5}header select{margin-left:auto;background:#214e47;color:white;border-color:#58796f}section{padding:0 16px}section.chat{flex:1;display:flex;flex-direction:column;min-height:65dvh;background-image:radial-gradient(#45665a20 1px,transparent 1px);background-size:20px 20px}#log{flex:1;min-height:190px;max-height:56dvh;overflow:auto;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:24px 1px}.bubble{max-width:min(83%,580px);background:white;border:1px solid #e2ece5;border-radius:4px 15px 15px;padding:10px 13px;overflow-wrap:anywhere;white-space:pre-wrap;box-shadow:0 1px 2px #24332a12}.me{align-self:flex-end;background:#daf1c9;border-radius:15px 4px 15px 15px}.meta{font-size:11px;color:#446259;margin-top:5px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:9px 0}.quick button{background:#fff;color:#174d39;border:1px solid #cbded0;padding:7px 11px;font-size:13px}.compose{display:flex;align-items:center;gap:8px;padding:10px 0}textarea{flex:1;min-width:0;resize:vertical;min-height:44px}button,input,select,textarea{font:inherit}input,textarea,select{background:white;color:inherit;padding:9px;border:1px solid #aac1b5;border-radius:10px;max-width:100%}button,.attach{cursor:pointer;background:#17594b;color:white;border:0;border-radius:18px;padding:9px 13px}.attach{font-size:18px;background:#e0ede5;color:#144e43}button:disabled{opacity:.5}details{padding:12px 0;color:#35594d}.review{border-top:1px solid #dbe6df;padding:16px 0}.review img{display:block;max-height:240px;max-width:100%;margin:10px 0}.receipt-options{font-size:13px;margin-bottom:8px}button:focus-visible,.attach:focus-visible{outline:2px solid #316f8d;outline-offset:2px}
 </style>
-<main><header><small>SUNBURST SUMMER PROMOTION · FICTIONAL DEMO</small><h1>Campaign Claims Assistant</h1><p>Submit a sample till slip, check your claim, or ask about the campaign.</p></header>
-<section><div class="row"><label>Language <select id="lang"><option value="en">English</option><option value="zu">isiZulu</option></select></label><label>Demo access key <input id="demo" type="password" autocomplete="off"></label></div>
-<div id="log" aria-live="polite"><div class="bubble">Hello! Ask how to enter or try a sample receipt. The campaign covers Sunburst 330ml purchases made in December 2026.</div></div>
-<div class="row"><button data-sample="clear">Try a clear receipt</button><button data-sample="unclear">Try an unclear receipt</button><button id="status">Check claim status</button></div>
-<form id="chat"><textarea id="message" maxlength="1500" rows="2" placeholder="Ask about your claim or the campaign" aria-label="Message"></textarea>
-<div class="row"><label>Receipt <input id="receipt" type="file" accept="image/png,image/jpeg"></label><label><input type="checkbox" id="synthetic"> Synthetic receipt only</label><button>Send</button></div></form></section>
+<main>
+<header><span class="avatar" aria-hidden="true">✦</span><div><h1>Campaign Claims</h1><small>Sunburst promotion · fictional demo</small></div><select id="lang" aria-label="Chat language"><option value="en">English</option><option value="zu">isiZulu</option></select></header>
+<section class="chat">
+<div id="log" role="log" aria-live="polite"><div class="bubble">Hi! Ask how to enter, try a sample receipt, or check your claim status.</div></div>
+<div class="row quick"><button data-sample="clear">Clear sample</button><button data-sample="unclear">Unclear sample</button><button id="status">Claim status</button></div>
+<form id="chat">
+<div class="compose"><button type="button" class="attach" id="attach" aria-label="Attach a receipt">＋</button><input id="receipt" type="file" accept="image/png,image/jpeg" hidden><textarea id="message" maxlength="1500" rows="1" placeholder="Type a message" aria-label="Message"></textarea><button>Send</button></div>
+<div class="receipt-options" id="receipt-options" hidden><span id="file-name"></span> <label><input type="checkbox" id="synthetic"> I’m using a synthetic receipt</label></div>
+</form></section>
 <section><details><summary>Reviewer workspace</summary><div class="row"><label>Reviewer access key <input id="reviewer" type="password" autocomplete="off"></label><button id="load">Load recent claims</button></div><div id="queue" aria-live="polite"></div></details></section>
 </main>
 <script>
@@ -21,7 +24,7 @@ function bubble(text, details='', author=false) {
   const node=document.createElement('div'); node.className='bubble'+(author?' me':'');
   node.textContent=text;
   if(details){const m=document.createElement('div');m.className='meta';m.textContent=details;node.append(m);}
-  $('log').append(node);
+  $('log').append(node); $('log').scrollTop=$('log').scrollHeight;
 }
 function sample(kind){
   const c=document.createElement('canvas');c.width=540;c.height=380;
@@ -38,8 +41,9 @@ async function send(message,file,synthetic){
   const f=new FormData();f.append('message',message);f.append('claim',claim);f.append('language',$('lang').value);
   if(file){f.append('receipt',file,'receipt');f.append('synthetic',synthetic?'yes':'no');}
   try{
-    const r=await fetch('/api/chat',{method:'POST',headers:{'X-Session-Key':key,'X-Demo-Key':$('demo').value},body:f});
-    if(r.status===401)throw Error('Enter the demo access key.');
+    const r=await fetch('/api/chat',{method:'POST',headers:{'X-Session-Key':key},body:f});
+    const isJson=(r.headers.get('content-type') || '').includes('application/json');
+    if(!isJson)throw Error('The chat service is temporarily unavailable. Please try again.');
     const d=await r.json();if(!r.ok)throw Error(d.error || 'Request failed.');
     if(d.claim){claim=d.claim.id;sessionStorage.setItem('claim-id',claim);}
     const details=[d.claim && d.claim.status.replaceAll('_',' '),...(d.steps || [])].filter(Boolean).join(' · ');
@@ -47,7 +51,10 @@ async function send(message,file,synthetic){
   }catch(e){bubble(e.message);}
   finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);}
 }
-$('chat').onsubmit=e=>{e.preventDefault();send($('message').value,$('receipt').files[0],$('synthetic').checked);$('message').value='';$('receipt').value='';};
+$('attach').onclick=()=>$('receipt').click();
+$('receipt').onchange=()=>{const f=$('receipt').files[0];$('receipt-options').hidden=!f;$('file-name').textContent=f?f.name:'';$('synthetic').checked=false;};
+$('message').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('chat').requestSubmit();}};
+$('chat').onsubmit=e=>{e.preventDefault();const f=$('receipt').files[0];if(busy||(!$('message').value.trim()&&!f))return;if(f&&!$('synthetic').checked){bubble('Confirm that the attachment is a synthetic receipt.');return;}send($('message').value,f,$('synthetic').checked);$('message').value='';$('receipt').value='';$('receipt').onchange();};
 $('status').onclick=()=>send($('lang').value==='zu'?'Sinjani isimo se-claim yami?':'What is my claim status?');
 document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=async()=>send('Try '+b.dataset.sample+' sample',await sample(b.dataset.sample),true));
 async function loadQueue(){
